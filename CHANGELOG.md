@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.0a11](https://github.com/TigreGotico/little_questions/tree/0.10.0a11) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/little_questions/compare/0.10.0a10...0.10.0a11)
+
+**Merged pull requests:**
+
+- ci: add the informational docs standard check [\#87](https://github.com/TigreGotico/little_questions/pull/87) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.10.0a10](https://github.com/TigreGotico/little_questions/tree/0.10.0a10) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/little_questions/compare/0.10.0a9...0.10.0a10)
