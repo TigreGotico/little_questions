@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.0a12](https://github.com/TigreGotico/little_questions/tree/0.10.0a12) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/little_questions/compare/0.10.0a11...0.10.0a12)
+
+**Merged pull requests:**
+
+- Update dependency graphql-core to v3.2.12 \[SECURITY\] [\#59](https://github.com/TigreGotico/little_questions/pull/59) ([renovate[bot]](https://github.com/apps/renovate))
+
 ## [0.10.0a11](https://github.com/TigreGotico/little_questions/tree/0.10.0a11) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/little_questions/compare/0.10.0a10...0.10.0a11)
