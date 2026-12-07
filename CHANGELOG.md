@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.10.0a13](https://github.com/TigreGotico/little_questions/tree/0.10.0a13) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/little_questions/compare/0.10.0a12...0.10.0a13)
+
+**Merged pull requests:**
+
+- Update dependency werkzeug to v3.1.9 \[SECURITY\] [\#61](https://github.com/TigreGotico/little_questions/pull/61) ([renovate[bot]](https://github.com/apps/renovate))
+- Update dependency pyasn1 to v0.6.5 \[SECURITY\] [\#60](https://github.com/TigreGotico/little_questions/pull/60) ([renovate[bot]](https://github.com/apps/renovate))
+
 ## [0.10.0a12](https://github.com/TigreGotico/little_questions/tree/0.10.0a12) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/little_questions/compare/0.10.0a11...0.10.0a12)
