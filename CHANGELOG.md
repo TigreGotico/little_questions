@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.0a16](https://github.com/TigreGotico/little_questions/tree/0.10.0a16) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/little_questions/compare/0.10.0a15...0.10.0a16)
+
+**Merged pull requests:**
+
+- Update dependency anyio to v4.14.2 \[SECURITY\] [\#63](https://github.com/TigreGotico/little_questions/pull/63) ([renovate[bot]](https://github.com/apps/renovate))
+
 ## [0.10.0a15](https://github.com/TigreGotico/little_questions/tree/0.10.0a15) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/little_questions/compare/0.10.0a14...0.10.0a15)
