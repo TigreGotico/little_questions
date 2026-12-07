@@ -1,8 +1,20 @@
 # Changelog
 
+## [0.10.0a15](https://github.com/TigreGotico/little_questions/tree/0.10.0a15) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/little_questions/compare/0.10.0a14...0.10.0a15)
+
+**Merged pull requests:**
+
+- Update dependency aiohttp to v3.14.4 \[SECURITY\] [\#62](https://github.com/TigreGotico/little_questions/pull/62) ([renovate[bot]](https://github.com/apps/renovate))
+
 ## [0.10.0a14](https://github.com/TigreGotico/little_questions/tree/0.10.0a14) (2026-12-07)
 
-[Full Changelog](https://github.com/TigreGotico/little_questions/compare/0.10.0a12...0.10.0a14)
+[Full Changelog](https://github.com/TigreGotico/little_questions/compare/0.10.0a13...0.10.0a14)
+
+## [0.10.0a13](https://github.com/TigreGotico/little_questions/tree/0.10.0a13) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/little_questions/compare/0.10.0a12...0.10.0a13)
 
 **Merged pull requests:**
 
