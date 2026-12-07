@@ -1,8 +1,8 @@
 # Changelog
 
-## [0.10.0a13](https://github.com/TigreGotico/little_questions/tree/0.10.0a13) (2026-12-07)
+## [0.10.0a14](https://github.com/TigreGotico/little_questions/tree/0.10.0a14) (2026-12-07)
 
-[Full Changelog](https://github.com/TigreGotico/little_questions/compare/0.10.0a12...0.10.0a13)
+[Full Changelog](https://github.com/TigreGotico/little_questions/compare/0.10.0a12...0.10.0a14)
 
 **Merged pull requests:**
 
