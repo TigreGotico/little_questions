@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.0a17](https://github.com/TigreGotico/little_questions/tree/0.10.0a17) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/little_questions/compare/0.10.0a16...0.10.0a17)
+
+**Merged pull requests:**
+
+- Update dependency setuptools to v84 \[SECURITY\] [\#28](https://github.com/TigreGotico/little_questions/pull/28) ([renovate[bot]](https://github.com/apps/renovate))
+
 ## [0.10.0a16](https://github.com/TigreGotico/little_questions/tree/0.10.0a16) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/little_questions/compare/0.10.0a15...0.10.0a16)
