@@ -1,5 +1,13 @@
 # Usage
-<!-- agent-hint: each example on this page runs in test/test_docs.py; a printed value must equal its comment. -->
+<!-- agent-hint
+covers: sentence types, answer types, polarity and other languages
+source: little_questions/__init__.py, little_questions/classifiers.py
+generated: no
+verify: pytest -q test/test_docs.py
+see: api.md
+-->
+
+This page shows how to classify a sentence and read the result.
 
 ```python
 from little_questions import Sentence, Command, Request

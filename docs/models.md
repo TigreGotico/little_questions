@@ -1,5 +1,13 @@
 # Models
-<!-- agent-hint: model file names and sizes come from little_questions/models/; scores are on classification.md. -->
+<!-- agent-hint
+covers: the model files, where they load from and how to train them
+source: little_questions/models.py, little_questions/models/, train/
+generated: no
+verify: pytest -q test/test_docs.py
+see: classification.md
+-->
+
+This page lists the model files and shows how to train them.
 
 All models are LinearSVC classifiers exported to ONNX with skl2onnx. Inference needs only `numpy` and `onnxruntime`, not scikit-learn.
 
@@ -11,7 +19,7 @@ The library looks for each model in this order:
 | --- | --- |
 | `little_questions/models/` (in the package) | The English EAT and sentence-type models and the multilingual yes/no model |
 | `~/.local/share/little_questions/` | Downloaded models and your own models |
-| Hugging Face Hub | Each model that is not in the package. The download needs `uv pip install little-questions[hf]`. |
+| Hugging Face Hub | Each model that is not in the package. The download needs `uv pip install --prerelease=allow "little-questions[hf]"`. |
 
 ## EAT classifiers (`TigreGotico/eat-classifiers`)
 
@@ -66,7 +74,7 @@ The runtime tries the language-specific model first, then falls back to the mult
 ## Training
 
 ```bash
-uv pip install little-questions[train]
+uv pip install --prerelease=allow "little-questions[train]"
 # EAT classifiers (ONNX baselines)
 python -m train.train_eat                    # all baselines, 53-class + 7-class
 python -m train.train_eat --model svm_cal    # calibrated SVM only

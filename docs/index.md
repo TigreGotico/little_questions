@@ -1,5 +1,11 @@
 # little_questions
-<!-- agent-hint: verify with `pytest -q test/test_docs.py`; the figure and its alt text come from train/reports/eat/. -->
+<!-- agent-hint
+covers: the reading order of the docs and one line for each page
+source: docs/
+generated: no
+verify: pytest -q test/test_docs.py
+see: usage.md
+-->
 
 little_questions tells a program what kind of sentence it has: a question and its expected answer type, a command, a request, a statement or an exclamation, and the polarity of an answer. The English models and the multilingual polarity model are in the package, so the library runs offline.
 
@@ -11,6 +17,10 @@ little_questions tells a program what kind of sentence it has: a question and it
 [Classification](classification.md) gives every value of this figure.
 
 ## Quick start
+
+```bash
+uv pip install --prerelease=allow little-questions
+```
 
 ```python
 from little_questions import Sentence
@@ -43,7 +53,7 @@ little_questions/
 ├── classifiers.py   # EatClassifier, SentenceTypeClassifier, YesNoClassifier, _OnnxModel
 ├── constants.py     # EAT_LABELS_7, EAT_LABELS_53, SENTENCE_TYPES, MAIN_LABEL_NAMES, SEC_LABEL_NAMES
 └── models.py        # HF auto-download helpers
-train/               # Training only. Install with uv pip install little-questions[train]
+train/               # Training only. Install the train extra
 ├── classifiers.py       # CalibratedLinearSVCClassifier, LinearSVCClassifier, LogRegClassifier, SGDClassifier, Model2VecClassifier
 ├── load_eat.py          # EAT dataset loader
 ├── load_yesno.py        # Yes/no dataset loader

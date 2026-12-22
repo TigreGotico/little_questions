@@ -1,12 +1,18 @@
 # little_questions
-<!-- agent-hint: verify the docs with `pytest -q test/test_docs.py`; every number on a page comes from train/reports/. -->
+<!-- agent-hint
+covers: what little_questions does, how to install it and where the docs are
+source: little_questions/__init__.py, pyproject.toml
+generated: no
+verify: pytest -q test/test_docs.py
+see: docs/index.md
+-->
 
 little_questions classifies a sentence by type (question, command, request, statement, exclamation). For a question, it also gives the expected answer type (7 main and 53 fine-grained labels). For an answer, it gives the polarity (yes, no, maybe). All models are ONNX and run offline: the English models and the multilingual polarity model are in the package.
 
 ## Install
 
 ```bash
-uv pip install little-questions
+uv pip install --prerelease=allow little-questions
 ```
 
 ## Quick start

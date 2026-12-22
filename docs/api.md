@@ -1,4 +1,13 @@
 # API Reference
+<!-- agent-hint
+covers: the classes, attributes and functions of the package
+source: little_questions/__init__.py, little_questions/classifiers.py
+generated: no
+verify: pytest -q test/test_docs.py
+see: models.md
+-->
+
+This page lists the classes and functions of the package.
 
 ## `little_questions` (top-level package)
 
@@ -13,10 +22,10 @@ A classified sentence. Subclasses `str`, so all string operations work normally.
 **Construction:**
 
 ```python
-Sentence(content: str, lang: str = "en") -> Sentence
+Sentence(content: str, lang: str = "en", punctuated: bool = True) -> Sentence
 ```
 
-Returns a concrete subclass. Raises `RuntimeError` if no ONNX model is available for the requested language.
+Returns a concrete subclass. Raises `RuntimeError` if no ONNX model is available for the requested language. `punctuated=False` selects the EAT models for text with no punctuation. Those models do not load ([#78](https://github.com/TigreGotico/little_questions/issues/78)).
 
 **Class method:**
 
@@ -35,6 +44,7 @@ Equivalent to `Sentence(text, lang)`.
 | `classification_scores` | `dict[str, float]` | Calibrated probabilities over all 53 EAT labels (sum ≈ 1.0) |
 | `confidence` | `float` | Max value from `classification_scores` |
 | `lang` | `str` | Language code used at construction |
+| `punctuated` | `bool` | The `punctuated` argument |
 
 **Properties:**
 
@@ -67,7 +77,7 @@ All subclass `Sentence` (and `str`).
 
 ### `Statement`: answer polarity
 
-`Statement` adds three lazy-loaded properties for classifying yes/no responses. The yes/no ONNX model downloads on first access. A `RuntimeError` is raised if no model is available.
+`Statement` adds three lazy-loaded properties for classifying yes/no responses. The yes/no ONNX model loads on first access. The multilingual model is in the package. A `RuntimeError` is raised if no model is available.
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -83,7 +93,7 @@ Most answers do not become a `Statement`: the sentence-type model classifies "Ye
 ### Helper functions
 
 ```python
-get_classifier(lang: str = "en") -> EatClassifier
+get_classifier(lang: str = "en", punctuated: bool = True) -> EatClassifier
 ```
 Return the `EatClassifier` singleton for *lang*.
 
@@ -106,7 +116,7 @@ Return the `YesNoClassifier` singleton for *lang*.
 Two-stage calibrated EAT classifier. Stage 1 (`eat7_svm_cal`) predicts the main category. Stage 2 (`eat53_svm_cal`) scores all 53 labels and renormalises within the predicted main category.
 
 ```python
-EatClassifier.get_instance(lang: str) -> EatClassifier
+EatClassifier.get_instance(lang: str, punctuated: bool = True) -> EatClassifier
 ```
 
 | Method | Signature | Description |
@@ -120,7 +130,7 @@ Raises `RuntimeError` if no model is available for *lang*.
 
 ### `SentenceTypeClassifier`
 
-ONNX sentence-type classifier. Auto-downloads from `TigreGotico/sentence-types`.
+ONNX sentence-type classifier. The English model is in the package. The other models download from `TigreGotico/sentence-types` with the `hf` extra.
 
 ```python
 SentenceTypeClassifier.get_instance(lang: str) -> SentenceTypeClassifier
@@ -137,7 +147,7 @@ Supported languages for ONNX inference: `en`, `de`, `es`, `fr`, `it`, `nl`, `pt`
 
 ### `YesNoClassifier`
 
-ONNX yes/no polarity classifier. Auto-downloads from `TigreGotico/yes-no-classifiers`.
+ONNX yes/no polarity classifier. The multilingual model is in the package. With the `hf` extra, a model for the language downloads from `TigreGotico/yes-no-classifiers` first.
 
 ```python
 YesNoClassifier.get_instance(lang: str) -> YesNoClassifier

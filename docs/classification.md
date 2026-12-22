@@ -1,4 +1,11 @@
 # Classification Benchmarks
+<!-- agent-hint
+covers: the benchmark scores of each classifier
+source: train/reports/, docs/img/plot_eat_models.py
+generated: no
+verify: pytest -q test/test_docs.py
+see: contributing.md
+-->
 
 All EAT benchmarks use a 15% held-out stratified test split (`random_state=42`). The sentence-type and yes/no benchmarks score the models on their full labelled datasets, which include the training data, so these scores are higher than the scores on unseen text.
 
@@ -64,7 +71,7 @@ The values come from `train/reports/yesno/*_benchmark.json`. The runtime uses th
 ## Running all benchmarks
 
 ```bash
-uv pip install little-questions[train]
+uv pip install --prerelease=allow "little-questions[train]"
 python -m train.benchmark_eat
 python -m train.benchmark_sentence_type
 python -m train.benchmark_yesno
