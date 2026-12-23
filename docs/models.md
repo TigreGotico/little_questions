@@ -1,5 +1,13 @@
 # Models
-<!-- agent-hint: model file names and sizes come from little_questions/models/; scores are on classification.md. -->
+<!-- agent-hint
+covers: the model files, where they load from and how to train them
+source: little_questions/models.py, little_questions/models/, train/
+generated: no
+verify: pytest -q test/test_docs.py && python3 -c 'import re,glob,os; from little_questions.models import SENTENCE_TYPE_ONNX as S; t=open("docs/models.md",encoding="utf-8").read(); L=re.search(r"\| One language: (.*?) \|",t)[1].replace(" and ",", ").split(", "); R=[os.path.basename(f).split("_")[3].lower() for f in glob.glob("train/reports/yesno/yesno_svm_cal_*_benchmark.json") if "multilingual" not in f]; assert sorted(L)==sorted(R),R; assert sorted(re.findall(r"^\| `(sentence_type_\w\w_.*?)`",t,re.M))==sorted(S.values()); E=re.findall(r"^\| `(eat\S+)` \| ([\d.]+) MB .* yes \|$",t,re.M); assert len(E)==4 and all(abs(os.path.getsize("little_questions/models/eat/"+f)/2**20-float(s))<0.3 for f,s in E),E; assert all(os.path.exists("train/"+m+".py") for m in re.findall(r"python -m train\.(\w+)",t))'
+see: classification.md
+-->
+
+This page lists the model files and shows how to train them.
 
 All models are LinearSVC classifiers exported to ONNX with skl2onnx. Inference needs only `numpy` and `onnxruntime`, not scikit-learn.
 
@@ -11,7 +19,7 @@ The library looks for each model in this order:
 | --- | --- |
 | `little_questions/models/` (in the package) | The English EAT and sentence-type models and the multilingual yes/no model |
 | `~/.local/share/little_questions/` | Downloaded models and your own models |
-| Hugging Face Hub | Each model that is not in the package. The download needs `uv pip install little-questions[hf]`. |
+| Hugging Face Hub | Each model that is not in the package. The download needs `uv pip install --prerelease=allow "little-questions[hf]"`. |
 
 ## EAT classifiers (`TigreGotico/eat-classifiers`)
 
@@ -58,7 +66,7 @@ The svm_cal models are trained with lexical signal tokens prepended to the quest
 
 | Model file | Coverage |
 |------------|----------|
-| `yesno_svm_cal_{LANG}_0.9.0.onnx` | Language-specific (43 languages) |
+| `yesno_svm_cal_{LANG}_0.9.0.onnx` | One language: an, ar, bg, ca, cs, da, de, el, en, es, et, eu, fa, fi and fil |
 | `yesno_svm_cal_multilingual_0.9.0.onnx` | All 43 languages combined (in the package) |
 
 The runtime tries the language-specific model first, then falls back to the multilingual model. Character n-gram TF-IDF (2-4) is used. This is language-agnostic and effective for the shallow lexical patterns in yes/no responses.
@@ -66,7 +74,7 @@ The runtime tries the language-specific model first, then falls back to the mult
 ## Training
 
 ```bash
-uv pip install little-questions[train]
+uv pip install --prerelease=allow "little-questions[train]"
 # EAT classifiers (ONNX baselines)
 python -m train.train_eat                    # all baselines, 53-class + 7-class
 python -m train.train_eat --model svm_cal    # calibrated SVM only

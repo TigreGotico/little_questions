@@ -1,4 +1,13 @@
 # API Reference
+<!-- agent-hint
+covers: the classes, attributes and functions of the package
+source: little_questions/__init__.py, little_questions/classifiers.py
+generated: no
+verify: pytest -q test/test_docs.py && python3 -c 'import re,inspect,little_questions as q,little_questions.classifiers as c,little_questions.constants as k,little_questions.models as m; t=open("docs/api.md",encoding="utf-8").read().split("\n-"+"->\n",1)[1]; n={"two":2,"three":3,"four":4,"five":5}[re.search(r"`Statement` adds (\w+) lazy",t)[1]]; own=[x for x in vars(q.Statement) if isinstance(vars(q.Statement)[x],property)]; s=t.split("\n### `Statement`: answer polarity")[1].split("\n### ")[0]; assert len(own)==n and set(own)==set(re.findall(r"^\| `(\w+)` \|",s,re.M)),own; p=t.split("**Properties:**\n")[1].split("\n---")[0]; assert all(isinstance(getattr(q.Sentence,x),property) for x in re.findall(r"^\| `(\w+)` \|",p,re.M)); f=re.findall(r"^(get_\w+)\(([^)]*)\) -> (\w+)$",t,re.M); assert len(f)==3 and all(str(inspect.signature(getattr(q,a))).replace(chr(39),"").replace("little_questions.classifiers.","")=="(%s) -> %s"%(b.replace(chr(34),""),r) for a,b,r in f),f; assert all(hasattr(k,x) for x in re.findall(r"^    ([A-Z_0-9]+), ",t,re.M)) and all(hasattr(m,x) for x in re.findall(r"^    (get_\w+), ",t,re.M)); assert set(re.search(r"ONNX inference: (.*?)\. Raises",t)[1].replace("`","").split(", "))==set(m.SENTENCE_TYPE_ONNX)'
+see: models.md
+-->
+
+This page lists the classes and functions of the package.
 
 ## `little_questions` (top-level package)
 
@@ -13,10 +22,10 @@ A classified sentence. Subclasses `str`, so all string operations work normally.
 **Construction:**
 
 ```python
-Sentence(content: str, lang: str = "en") -> Sentence
+Sentence(content: str, lang: str = "en", punctuated: bool = True) -> Sentence
 ```
 
-Returns a concrete subclass. Raises `RuntimeError` if no ONNX model is available for the requested language.
+Returns a concrete subclass. Raises `RuntimeError` if no ONNX model is available for the requested language. `punctuated=False` selects the EAT models for text with no punctuation. Those models do not load ([#78](https://github.com/TigreGotico/little_questions/issues/78)).
 
 **Class method:**
 
@@ -35,6 +44,7 @@ Equivalent to `Sentence(text, lang)`.
 | `classification_scores` | `dict[str, float]` | Calibrated probabilities over all 53 EAT labels (sum ≈ 1.0) |
 | `confidence` | `float` | Max value from `classification_scores` |
 | `lang` | `str` | Language code used at construction |
+| `punctuated` | `bool` | The `punctuated` argument |
 
 **Properties:**
 
@@ -67,7 +77,7 @@ All subclass `Sentence` (and `str`).
 
 ### `Statement`: answer polarity
 
-`Statement` adds three lazy-loaded properties for classifying yes/no responses. The yes/no ONNX model downloads on first access. A `RuntimeError` is raised if no model is available.
+`Statement` adds four lazy-loaded properties for classifying yes/no responses. The yes/no ONNX model loads on first access. The multilingual model is in the package. A `RuntimeError` is raised if no model is available.
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -83,7 +93,7 @@ Most answers do not become a `Statement`: the sentence-type model classifies "Ye
 ### Helper functions
 
 ```python
-get_classifier(lang: str = "en") -> EatClassifier
+get_classifier(lang: str = "en", punctuated: bool = True) -> EatClassifier
 ```
 Return the `EatClassifier` singleton for *lang*.
 
@@ -106,7 +116,7 @@ Return the `YesNoClassifier` singleton for *lang*.
 Two-stage calibrated EAT classifier. Stage 1 (`eat7_svm_cal`) predicts the main category. Stage 2 (`eat53_svm_cal`) scores all 53 labels and renormalises within the predicted main category.
 
 ```python
-EatClassifier.get_instance(lang: str) -> EatClassifier
+EatClassifier.get_instance(lang: str, punctuated: bool = True) -> EatClassifier
 ```
 
 | Method | Signature | Description |
@@ -120,7 +130,7 @@ Raises `RuntimeError` if no model is available for *lang*.
 
 ### `SentenceTypeClassifier`
 
-ONNX sentence-type classifier. Auto-downloads from `TigreGotico/sentence-types`.
+ONNX sentence-type classifier. The English model is in the package. The other models download from `TigreGotico/sentence-types` with the `hf` extra.
 
 ```python
 SentenceTypeClassifier.get_instance(lang: str) -> SentenceTypeClassifier
@@ -137,7 +147,7 @@ Supported languages for ONNX inference: `en`, `de`, `es`, `fr`, `it`, `nl`, `pt`
 
 ### `YesNoClassifier`
 
-ONNX yes/no polarity classifier. Auto-downloads from `TigreGotico/yes-no-classifiers`.
+ONNX yes/no polarity classifier. The multilingual model is in the package. With the `hf` extra, a model for the language downloads from `TigreGotico/yes-no-classifiers` first.
 
 ```python
 YesNoClassifier.get_instance(lang: str) -> YesNoClassifier
@@ -186,7 +196,7 @@ from little_questions.models import (
 )
 ```
 
-Each function downloads the model from HuggingFace on first call and returns the local cache path. Returns `None` if the download fails.
+Each function returns the path of the model file. It looks in the package, then in `~/.local/share/little_questions/`, and downloads the file from Hugging Face only when neither has it. The download needs the `hf` extra. The function returns `None` when it finds no file. `get_yesno_model_path` looks for the model of the language first, then for the multilingual model.
 
 HuggingFace repos:
 - EAT models: `TigreGotico/eat-classifiers`
