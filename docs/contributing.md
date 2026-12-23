@@ -3,7 +3,7 @@
 covers: the development setup, the tests and the training commands
 source: pyproject.toml, test/, train/
 generated: no
-verify: pytest -q test/test_docs.py
+verify: pytest -q test/test_docs.py && ! (grep -oE '^[├└]── [a-z_0-9]+\.py' docs/contributing.md | sed 's/.* //' | sort -u; grep -oE 'train\.[a-z_0-9]+' docs/contributing.md | sed 's/.*\.//;s/$/.py/' | sort -u) | while read -r f; do test -e "little_questions/$f" || test -e "train/$f" || echo "$f"; done | grep .
 see: index.md
 -->
 

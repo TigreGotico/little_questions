@@ -3,7 +3,7 @@
 covers: the classes, attributes and functions of the package
 source: little_questions/__init__.py, little_questions/classifiers.py
 generated: no
-verify: pytest -q test/test_docs.py
+verify: pytest -q test/test_docs.py && python3 -c 'import re,inspect,little_questions as q,little_questions.classifiers as c,little_questions.constants as k,little_questions.models as m; t=open("docs/api.md",encoding="utf-8").read().split("\n-"+"->\n",1)[1]; n={"two":2,"three":3,"four":4,"five":5}[re.search(r"`Statement` adds (\w+) lazy",t)[1]]; own=[x for x in vars(q.Statement) if isinstance(vars(q.Statement)[x],property)]; s=t.split("\n### `Statement`: answer polarity")[1].split("\n### ")[0]; assert len(own)==n and set(own)==set(re.findall(r"^\| `(\w+)` \|",s,re.M)),own; p=t.split("**Properties:**\n")[1].split("\n---")[0]; assert all(isinstance(getattr(q.Sentence,x),property) for x in re.findall(r"^\| `(\w+)` \|",p,re.M)); f=re.findall(r"^(get_\w+)\(([^)]*)\) -> (\w+)$",t,re.M); assert len(f)==3 and all(str(inspect.signature(getattr(q,a))).replace(chr(39),"").replace("little_questions.classifiers.","")=="(%s) -> %s"%(b.replace(chr(34),""),r) for a,b,r in f),f; assert all(hasattr(k,x) for x in re.findall(r"^    ([A-Z_0-9]+), ",t,re.M)) and all(hasattr(m,x) for x in re.findall(r"^    (get_\w+), ",t,re.M)); assert set(re.search(r"ONNX inference: (.*?)\. Raises",t)[1].replace("`","").split(", "))==set(m.SENTENCE_TYPE_ONNX)'
 see: models.md
 -->
 
@@ -77,7 +77,7 @@ All subclass `Sentence` (and `str`).
 
 ### `Statement`: answer polarity
 
-`Statement` adds three lazy-loaded properties for classifying yes/no responses. The yes/no ONNX model loads on first access. The multilingual model is in the package. A `RuntimeError` is raised if no model is available.
+`Statement` adds four lazy-loaded properties for classifying yes/no responses. The yes/no ONNX model loads on first access. The multilingual model is in the package. A `RuntimeError` is raised if no model is available.
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -196,7 +196,7 @@ from little_questions.models import (
 )
 ```
 
-Each function downloads the model from HuggingFace on first call and returns the local cache path. Returns `None` if the download fails.
+Each function returns the path of the model file. It looks in the package, then in `~/.local/share/little_questions/`, and downloads the file from Hugging Face only when neither has it. The download needs the `hf` extra. The function returns `None` when it finds no file. `get_yesno_model_path` looks for the model of the language first, then for the multilingual model.
 
 HuggingFace repos:
 - EAT models: `TigreGotico/eat-classifiers`

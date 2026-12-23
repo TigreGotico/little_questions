@@ -3,7 +3,7 @@
 covers: the model files, where they load from and how to train them
 source: little_questions/models.py, little_questions/models/, train/
 generated: no
-verify: pytest -q test/test_docs.py
+verify: pytest -q test/test_docs.py && python3 -c 'import re,glob,os; from little_questions.models import SENTENCE_TYPE_ONNX as S; t=open("docs/models.md",encoding="utf-8").read(); L=re.search(r"\| One language: (.*?) \|",t)[1].replace(" and ",", ").split(", "); R=[os.path.basename(f).split("_")[3].lower() for f in glob.glob("train/reports/yesno/yesno_svm_cal_*_benchmark.json") if "multilingual" not in f]; assert sorted(L)==sorted(R),R; assert sorted(re.findall(r"^\| `(sentence_type_\w\w_.*?)`",t,re.M))==sorted(S.values()); E=re.findall(r"^\| `(eat\S+)` \| ([\d.]+) MB .* yes \|$",t,re.M); assert len(E)==4 and all(abs(os.path.getsize("little_questions/models/eat/"+f)/2**20-float(s))<0.3 for f,s in E),E; assert all(os.path.exists("train/"+m+".py") for m in re.findall(r"python -m train\.(\w+)",t))'
 see: classification.md
 -->
 
@@ -66,7 +66,7 @@ The svm_cal models are trained with lexical signal tokens prepended to the quest
 
 | Model file | Coverage |
 |------------|----------|
-| `yesno_svm_cal_{LANG}_0.9.0.onnx` | Language-specific (43 languages) |
+| `yesno_svm_cal_{LANG}_0.9.0.onnx` | One language: an, ar, bg, ca, cs, da, de, el, en, es, et, eu, fa, fi and fil |
 | `yesno_svm_cal_multilingual_0.9.0.onnx` | All 43 languages combined (in the package) |
 
 The runtime tries the language-specific model first, then falls back to the multilingual model. Character n-gram TF-IDF (2-4) is used. This is language-agnostic and effective for the shallow lexical patterns in yes/no responses.

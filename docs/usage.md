@@ -66,11 +66,13 @@ The yes/no classifier gives the polarity of an answer: `yes`, `no` or `maybe`. C
 from little_questions import get_yesno_classifier
 clf = get_yesno_classifier()
 print(clf.predict("Yes, they can perceive some colors."))   # yes
-print(clf.predict("No, dogs are colorblind."))              # no
+print(clf.predict("No, that is wrong."))                    # no
 print(clf.predict("It depends on the breed."))              # maybe
 ```
 
-A `Statement` also has the `answer_polarity`, `is_affirmative` and `is_negative` properties. Most answers do not become a `Statement`: the sentence-type model classifies them as `Question` or `Command` ([#77](https://github.com/TigreGotico/little_questions/issues/77)). Until #77 is fixed, use `get_yesno_classifier()`.
+Without the `hf` extra, every language uses the multilingual model in the package. With it, a language that has its own model uses that model, and an answer can get another polarity: "No, dogs are colorblind." is `no` in the multilingual model and `maybe` in the English one. [Models](models.md) lists the languages.
+
+A `Statement` also has the `answer_polarity`, `answer_polarity_scores`, `is_affirmative` and `is_negative` properties. Most answers do not become a `Statement`: the sentence-type model classifies them as `Question` or `Command` ([#77](https://github.com/TigreGotico/little_questions/issues/77)). Until #77 is fixed, use `get_yesno_classifier()`.
 
 ## Other languages
 
