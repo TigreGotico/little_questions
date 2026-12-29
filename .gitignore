@@ -22,3 +22,6 @@ htmlcov/
 *.log
 mlflow.db
 mlruns/
+
+# uv.lock is not tracked: installs resolve dependencies from pyproject.toml.
+uv.lock
